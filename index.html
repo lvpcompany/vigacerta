@@ -39,6 +39,16 @@ details{background:var(--card);border-radius:12px;padding:16px 18px;margin-botto
 summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
 footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.cover{display:block;width:min(430px,92%);margin:36px auto 0;border-radius:22px;border:1px solid #ffffff26;box-shadow:0 40px 80px #000a,0 0 90px #f77f0033;transform:perspective(1100px) rotateX(var(--rx,6deg)) rotateY(var(--ry,-9deg));transition:transform .25s;animation:float 6s ease-in-out infinite}
+.note{font-size:.8rem;text-align:center;margin-top:14px}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px}
+figure{flex:0 0 min(620px,88%);scroll-snap-align:center;background:var(--card);border-radius:16px;padding:12px;border:1px solid #ffffff14;transition:transform .3s}
+figure:hover{transform:translateY(-6px)}
+figure img{width:100%;height:300px;object-fit:contain;object-position:top;background:#fff;border-radius:10px;display:block}
+figcaption{padding:10px 4px 0;color:var(--mu);font-size:.92rem}
+.glow{position:fixed;inset:-20% 0 auto;height:700px;background:radial-gradient(circle at 70% 30%,#f77f0022,transparent 55%);z-index:-1;pointer-events:none}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;text-align:center;margin:0;display:none;z-index:5}
+@media(max-width:640px){.sticky.on{display:block}figure img{height:240px;object-fit:cover;object-position:left top}}
 </style>
 </head>
 <body>
@@ -46,19 +56,19 @@ footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
   <h1>Sua viga <b>dimensionada</b> e com memória de cálculo para imprimir</h1>
   <p>VigaCerta 2.0 é uma planilha Excel para vigas retangulares e T de concreto armado, com até 10 trechos de momento positivo e negativo, com base na ABNT NBR 6118. Você informa seção, materiais e esforços; ela mostra armadura, estribos e avisa quando é preciso rever.</p>
   <a class="btn" href="#oferta">Quero a VigaCerta</a>
-  <div class="stage"><div class="sheet" aria-label="Exemplo de cálculo">
-    <div class="h">VigaCerta 2.0 · exemplo, vão 1</div>
-    <table>
-      <tr class="in"><td>Seção T: bw x h / bf x hf</td><td>20 x 50 / 60 x 10 cm</td></tr>
-      <tr class="in"><td>Concreto / aço</td><td>C25 / CA-50</td></tr>
-      <tr class="in"><td>Mk / Vk</td><td>90 kN.m / 20 kN</td></tr>
-      <tr><td>Relação x/d</td><td>0,092</td></tr>
-      <tr><td>As necessária</td><td>6,82 cm²</td></tr>
-      <tr class="ok"><td>Armadura inferior</td><td>6 Ø 12,5 mm, 2 camadas</td></tr>
-      <tr class="ok"><td>Estribos (2 ramos)</td><td>6,3 mm c/ 26 cm</td></tr>
-    </table>
-  </div></div>
+  <img class="cover" id="cover" src="capa_principal.jpg" width="800" height="800" alt="Capa ilustrativa da VigaCerta 2.0">
+  <p class="note">Capa ilustrativa. O produto é 100% digital: não há material impresso.</p>
 </header>
+
+<section class="rv">
+  <h2>Uma prévia do que você vai receber</h2>
+  <div class="car" tabindex="0" aria-label="Prévias da planilha, deslize para o lado">
+    <figure><img loading="lazy" src="previa_relatorio.jpg" alt="Relatório da planilha com exemplo; parte das linhas ocultada"><figcaption>🔒 Relatório com um exemplo real da planilha (parte ocultada)</figcaption></figure>
+    <figure><img loading="lazy" src="previa_dados.jpg" alt="Aba de dados de entrada; parte ocultada"><figcaption>🔒 Entrada de dados: você preenche as células amarelas</figcaption></figure>
+    <figure><img loading="lazy" src="previa_desenho.jpg" alt="Esquema da seção T armada"><figcaption>Esquema da seção armada do trecho escolhido</figcaption></figure>
+  </div>
+  <a class="btn" href="#oferta">Desbloquear o conteúdo completo</a>
+</section>
 
 <section class="rv">
   <h2>O que a planilha faz por você</h2>
@@ -110,8 +120,16 @@ footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
 <footer>
   <p>LVP Company</p>
   <p>ABNT NBR 6118 é citada como referência normativa; este produto não tem vínculo com a ABNT.</p>
+  <details style="margin-top:12px"><summary>Privacidade</summary><p>Esta página não tem formulários e não instala cookies próprios. Ela é hospedada no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP.</p></details>
 </footer>
+<div class="glow" id="glow"></div>
+<a class="btn sticky" id="sticky" href="#oferta">Ver a oferta · R$ 47</a>
 <script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('cover');
+if(!still){addEventListener('pointermove',e=>{c.style.setProperty('--ry',(e.clientX/innerWidth-.5)*22+'deg');c.style.setProperty('--rx',(.5-e.clientY/innerHeight)*14+'deg')});
+addEventListener('scroll',()=>document.getElementById('glow').style.translate='0 '+scrollY*.25+'px',{passive:true})}
+const of=document.getElementById('oferta');
+addEventListener('scroll',()=>{const r=of.getBoundingClientRect();document.getElementById('sticky').classList.toggle('on',scrollY>600&&(r.top>innerHeight||r.bottom<0))},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
