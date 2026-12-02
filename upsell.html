@@ -18,7 +18,13 @@ h1{line-height:1.2}p{color:#aab4c8}strong{font-size:3rem;display:block}
   <p>VigaCerta Lote: até 50 vigas retangulares em uma tabela, uma por linha, com armadura, estribos e situação de cada uma. Somente seção retangular (não calcula viga T), concreto C20 a C40, coeficientes padrão, estribo de 2 ramos. Não verifica flechas, fissuração, ancoragem nem torção.</p>
   <strong>R$ 27,90</strong>
   <p>Pagamento único</p>
-  <div id="oferta"><!-- colar aqui o widget de upsell da Cakto --></div>
+  <div id="oferta">
+    <cakto-upsell-buttons>
+      <cakto-upsell-accept bg-color="#f77f00" text-color="#111111" upsell-accept-url="members_area" offer-id="3egzv3a" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">Sim, quero a VigaCerta Lote</cakto-upsell-accept>
+      <cakto-upsell-reject upsell-reject-url="members_area">Não, obrigado</cakto-upsell-reject>
+    </cakto-upsell-buttons>
+    <script src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+  </div>
 </main>
 </body>
 </html>
