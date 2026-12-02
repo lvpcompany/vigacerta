@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VigaCerta | Planilha de vigas de concreto armado (flexão e cisalhamento)</title>
-<meta name="robots" content="noindex"><meta name="description" content="Dimensione vigas retangulares à flexão e ao cisalhamento no Excel, com memória de cálculo para imprimir. Base ABNT NBR 6118.">
+<title>VigaCerta 2.0 | Planilha de vigas retangulares e T de concreto armado</title>
+<meta name="robots" content="noindex"><meta name="description" content="Dimensione vigas retangulares e T no Excel, até 10 trechos, com relatório para PDF. Base ABNT NBR 6118.">
 <style>
 :root{--bg:#0b1222;--card:#14213d;--or:#f77f00;--tx:#eef1f5;--mu:#aab4c8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,18 +44,18 @@ footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
 <body>
 <header>
   <h1>Sua viga <b>dimensionada</b> e com memória de cálculo para imprimir</h1>
-  <p>VigaCerta é uma planilha Excel para vigas retangulares de concreto armado: flexão simples e cisalhamento, com base na ABNT NBR 6118. Você informa seção, materiais e esforços; ela mostra armadura, estribos e avisa quando a seção precisa ser revista.</p>
+  <p>VigaCerta 2.0 é uma planilha Excel para vigas retangulares e T de concreto armado, com até 10 trechos de momento positivo e negativo, com base na ABNT NBR 6118. Você informa seção, materiais e esforços; ela mostra armadura, estribos e avisa quando é preciso rever.</p>
   <a class="btn" href="#oferta">Quero a VigaCerta</a>
   <div class="stage"><div class="sheet" aria-label="Exemplo de cálculo">
-    <div class="h">VigaCerta · exemplo V1</div>
+    <div class="h">VigaCerta 2.0 · exemplo, vão 1</div>
     <table>
-      <tr class="in"><td>Seção bw x h</td><td>25 x 50 cm</td></tr>
+      <tr class="in"><td>Seção T: bw x h / bf x hf</td><td>20 x 50 / 60 x 10 cm</td></tr>
       <tr class="in"><td>Concreto / aço</td><td>C25 / CA-50</td></tr>
-      <tr class="in"><td>Mk / Vk</td><td>80 kN.m / 70 kN</td></tr>
-      <tr><td>Relação x/d</td><td>0,191</td></tr>
-      <tr><td>As calculada</td><td>6,10 cm²</td></tr>
-      <tr class="ok"><td>Armadura de tração</td><td>4 barras de 16 mm</td></tr>
-      <tr class="ok"><td>Estribos (2 ramos)</td><td>5 mm c/ 15 cm</td></tr>
+      <tr class="in"><td>Mk / Vk</td><td>90 kN.m / 20 kN</td></tr>
+      <tr><td>Relação x/d</td><td>0,092</td></tr>
+      <tr><td>As necessária</td><td>6,82 cm²</td></tr>
+      <tr class="ok"><td>Armadura inferior</td><td>6 Ø 12,5 mm, 2 camadas</td></tr>
+      <tr class="ok"><td>Estribos (2 ramos)</td><td>6,3 mm c/ 26 cm</td></tr>
     </table>
   </div></div>
 </header>
@@ -63,35 +63,37 @@ footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
 <section class="rv">
   <h2>O que a planilha faz por você</h2>
   <div class="grid">
-    <div class="card"><h3>Flexão simples</h3><p>Linha neutra, limite x/d, armadura calculada e mínima, número de barras e conferência do espaço em uma camada.</p></div>
-    <div class="card"><h3>Cisalhamento</h3><p>Biela comprimida, parcela do concreto, estribos, espaçamentos máximos e distância entre ramos (Modelo I).</p></div>
-    <div class="card"><h3>Memória de cálculo</h3><p>Aba de relatório em A4, com campos para responsável técnico, CREA e assinatura.</p></div>
-    <div class="card"><h3>Fórmulas visíveis</h3><p>Cada etapa aparece em uma linha, para você conferir e aprender. Proteção das abas sem senha.</p></div>
+    <div class="card"><h3>Retangular e T</h3><p>Até 10 trechos por viga, com momentos positivos e negativos e bitola escolhida em cada trecho.</p></div>
+    <div class="card"><h3>Flexão e cisalhamento</h3><p>Limite x/d, armadura calculada e mínima, alojamento em 1 ou 2 camadas, biela e estribos (Modelo I).</p></div>
+    <div class="card"><h3>Relatório e desenho</h3><p>Relatório para PDF com espaço para a imagem do seu modelo e assinatura, e esquema da seção armada.</p></div>
+    <div class="card"><h3>Fórmulas visíveis</h3><p>Cada etapa aparece na aba de cálculo, para conferir e aprender. Proteção das abas sem senha.</p></div>
   </div>
 </section>
 
 <section class="rv">
   <h2>O que você recebe</h2>
   <ul>
-    <li>Planilha VigaCerta (.xlsx)</li>
-    <li>Guia VigaCerta em PDF, com o roteiro de cálculo e um exemplo resolvido</li>
+    <li>Planilha VigaCerta 2.0 (.xlsx) e guia de uso em PDF</li>
+    <li>Ebook de concreto armado com exemplos resolvidos e exercícios com gabarito (PDF, 21 páginas)</li>
+    <li>Bônus: planilhas de laje em uma direção, escada de um lance e sapata isolada com carga centrada</li>
+    <li>Bônus: 10 planilhas de gestão (orçamento, BDI, cronograma, fluxo de caixa, diário de obra, propostas, alvenaria, pisos, pintura, concreto e fôrma)</li>
     <li>Acesso pela área de membros após a confirmação do pagamento</li>
   </ul>
 </section>
 
 <section class="rv">
   <h2>Antes de comprar, saiba os limites</h2>
-  <p>Atende vigas retangulares com armadura simples, concreto C20 a C50. Não calcula viga T, armadura dupla, torção, flechas, fissuração, ancoragem nem faz a análise estrutural: os esforços Mk e Vk vêm do seu modelo. É uma ferramenta de apoio e não substitui o projeto assinado por profissional habilitado. Feita para Microsoft Excel.</p>
+  <p>Atende vigas retangulares e T com armadura simples, concreto C20 a C50. Não calcula armadura dupla, torção, flechas, fissuração, ancoragem nem faz a análise estrutural: os esforços Mk e Vk vêm do seu modelo. A imagem do modelo é inserida manualmente e não há macros. Os bônus têm limites próprios, descritos em cada planilha. É uma ferramenta de apoio e não substitui o projeto assinado por profissional habilitado. Feita para Microsoft Excel.</p>
 </section>
 
 <section id="oferta" class="rv">
   <div class="price">
-    <h2>VigaCerta + Guia</h2>
+    <h2>Pacote VigaCerta 2.0</h2>
     <strong>R$ 47</strong>
     <p>Pagamento único</p>
     <ul>
-      <li>Planilha de flexão e cisalhamento</li>
-      <li>Guia em PDF com exemplo resolvido</li>
+      <li>Planilha de vigas retangulares e T</li>
+      <li>Guia, ebook e 13 planilhas bônus</li>
       <li>Garantia de 7 dias</li>
     </ul>
     <a class="btn" id="checkout" href="#oferta">Vendas abrem em breve</a>
@@ -106,7 +108,7 @@ footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
 </section>
 
 <footer>
-  <p>LVP Company · Suporte: <span id="suporte">em breve</span></p>
+  <p>LVP Company</p>
   <p>ABNT NBR 6118 é citada como referência normativa; este produto não tem vínculo com a ABNT.</p>
 </footer>
 <script>
