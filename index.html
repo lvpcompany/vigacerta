@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VigaCerta | Planilha de vigas de concreto armado (flexão e cisalhamento)</title>
+<meta name="robots" content="noindex"><meta name="description" content="Dimensione vigas retangulares à flexão e ao cisalhamento no Excel, com memória de cálculo para imprimir. Base ABNT NBR 6118.">
+<style>
+:root{--bg:#0b1222;--card:#14213d;--or:#f77f00;--tx:#eef1f5;--mu:#aab4c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+section,header,footer{padding:56px 20px;max-width:960px;margin:auto}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin-bottom:18px}
+h2{font-size:clamp(1.5rem,5vw,2.2rem);margin-bottom:22px;line-height:1.2}
+h1 b{color:var(--or)}
+p{color:var(--mu)}
+.btn{display:inline-block;margin-top:24px;background:var(--or);color:#111;font-weight:800;padding:17px 30px;border-radius:12px;text-decoration:none;font-size:1.05rem;box-shadow:0 10px 30px #f77f0055;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:22px}
+.card h3{margin-bottom:8px;font-size:1.08rem}
+.stage{perspective:1100px;margin-top:40px}
+.sheet{background:#fff;color:#14213d;border-radius:14px;overflow:hidden;max-width:520px;margin:auto;transform:rotateX(9deg) rotateY(-11deg);box-shadow:30px 40px 70px #0009;transition:transform .6s;animation:float 6s ease-in-out infinite}
+.stage:hover .sheet{transform:none;animation:none}
+@keyframes float{50%{translate:0 -10px}}
+.sheet .h{background:#14213d;color:#fff;padding:12px 16px;font-weight:800;border-bottom:5px solid var(--or)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td{padding:8px 16px;border-bottom:1px solid #e3e7ee}
+td:last-child{text-align:right;font-weight:700}
+.in td:last-child{background:#fff3c4}
+.ok td{background:#b7e4c7}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
+ul{list-style:none}li{padding:7px 0 7px 28px;position:relative;color:var(--mu)}li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:900}
+.price{text-align:center;background:linear-gradient(160deg,#1b2d52,#14213d);border:2px solid var(--or);border-radius:20px;padding:34px 22px;max-width:520px;margin:auto}
+.price strong{display:block;font-size:3.4rem;color:#fff}
+.price ul{text-align:left;margin-top:14px}
+details{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
+footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sua viga <b>dimensionada</b> e com memória de cálculo para imprimir</h1>
+  <p>VigaCerta é uma planilha Excel para vigas retangulares de concreto armado: flexão simples e cisalhamento, com base na ABNT NBR 6118. Você informa seção, materiais e esforços; ela mostra armadura, estribos e avisa quando a seção precisa ser revista.</p>
+  <a class="btn" href="#oferta">Quero a VigaCerta</a>
+  <div class="stage"><div class="sheet" aria-label="Exemplo de cálculo">
+    <div class="h">VigaCerta · exemplo V1</div>
+    <table>
+      <tr class="in"><td>Seção bw x h</td><td>25 x 50 cm</td></tr>
+      <tr class="in"><td>Concreto / aço</td><td>C25 / CA-50</td></tr>
+      <tr class="in"><td>Mk / Vk</td><td>80 kN.m / 70 kN</td></tr>
+      <tr><td>Relação x/d</td><td>0,191</td></tr>
+      <tr><td>As calculada</td><td>6,10 cm²</td></tr>
+      <tr class="ok"><td>Armadura de tração</td><td>4 barras de 16 mm</td></tr>
+      <tr class="ok"><td>Estribos (2 ramos)</td><td>5 mm c/ 15 cm</td></tr>
+    </table>
+  </div></div>
+</header>
+
+<section class="rv">
+  <h2>O que a planilha faz por você</h2>
+  <div class="grid">
+    <div class="card"><h3>Flexão simples</h3><p>Linha neutra, limite x/d, armadura calculada e mínima, número de barras e conferência do espaço em uma camada.</p></div>
+    <div class="card"><h3>Cisalhamento</h3><p>Biela comprimida, parcela do concreto, estribos, espaçamentos máximos e distância entre ramos (Modelo I).</p></div>
+    <div class="card"><h3>Memória de cálculo</h3><p>Aba de relatório em A4, com campos para responsável técnico, CREA e assinatura.</p></div>
+    <div class="card"><h3>Fórmulas visíveis</h3><p>Cada etapa aparece em uma linha, para você conferir e aprender. Proteção das abas sem senha.</p></div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>O que você recebe</h2>
+  <ul>
+    <li>Planilha VigaCerta (.xlsx)</li>
+    <li>Guia VigaCerta em PDF, com o roteiro de cálculo e um exemplo resolvido</li>
+    <li>Acesso pela área de membros após a confirmação do pagamento</li>
+  </ul>
+</section>
+
+<section class="rv">
+  <h2>Antes de comprar, saiba os limites</h2>
+  <p>Atende vigas retangulares com armadura simples, concreto C20 a C50. Não calcula viga T, armadura dupla, torção, flechas, fissuração, ancoragem nem faz a análise estrutural: os esforços Mk e Vk vêm do seu modelo. É uma ferramenta de apoio e não substitui o projeto assinado por profissional habilitado. Feita para Microsoft Excel.</p>
+</section>
+
+<section id="oferta" class="rv">
+  <div class="price">
+    <h2>VigaCerta + Guia</h2>
+    <strong>R$ 47</strong>
+    <p>Pagamento único</p>
+    <ul>
+      <li>Planilha de flexão e cisalhamento</li>
+      <li>Guia em PDF com exemplo resolvido</li>
+      <li>Garantia de 7 dias</li>
+    </ul>
+    <a class="btn" id="checkout" href="#oferta">Vendas abrem em breve</a>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Serve para estudante?</summary><p>Sim, para estudar e conferir exercícios. Para obra, o cálculo precisa de responsável técnico.</p></details>
+  <details><summary>Funciona no celular?</summary><p>O uso foi pensado para Excel no computador. Não garantimos o funcionamento em outros aplicativos.</p></details>
+  <details><summary>Como funciona a garantia?</summary><p>Você pode pedir o reembolso em até 7 dias após a compra.</p></details>
+</section>
+
+<footer>
+  <p>LVP Company · Suporte: <span id="suporte">em breve</span></p>
+  <p>ABNT NBR 6118 é citada como referência normativa; este produto não tem vínculo com a ABNT.</p>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
