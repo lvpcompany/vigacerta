@@ -1,202 +1,1275 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VigaCerta 2.0 | Planilha de vigas retangulares e T de concreto armado</title>
-<meta name="robots" content="noindex"><meta name="description" content="Dimensione vigas retangulares e T no Excel, até 10 trechos, com relatório para PDF. Base ABNT NBR 6118.">
-<style>
-:root{--bg:#0b1222;--card:#14213d;--or:#f77f00;--tx:#eef1f5;--mu:#aab4c8}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
-section,header,footer{padding:56px 20px;max-width:960px;margin:auto}
-h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin-bottom:18px}
-h2{font-size:clamp(1.5rem,5vw,2.2rem);margin-bottom:22px;line-height:1.2}
-h1 b{color:var(--or)}
-p{color:var(--mu)}
-.btn{display:inline-block;margin-top:24px;background:var(--or);color:#111;font-weight:800;padding:17px 30px;border-radius:12px;text-decoration:none;font-size:1.05rem;box-shadow:0 10px 30px #f77f0055;transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:22px}
-.card h3{margin-bottom:8px;font-size:1.08rem}
-.stage{perspective:1100px;margin-top:40px}
-.sheet{background:#fff;color:#14213d;border-radius:14px;overflow:hidden;max-width:520px;margin:auto;transform:rotateX(9deg) rotateY(-11deg);box-shadow:30px 40px 70px #0009;transition:transform .6s;animation:float 6s ease-in-out infinite}
-.stage:hover .sheet{transform:none;animation:none}
-@keyframes float{50%{translate:0 -10px}}
-.sheet .h{background:#14213d;color:#fff;padding:12px 16px;font-weight:800;border-bottom:5px solid var(--or)}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-td{padding:8px 16px;border-bottom:1px solid #e3e7ee}
-td:last-child{text-align:right;font-weight:700}
-.in td:last-child{background:#fff3c4}
-.ok td{background:#b7e4c7}
-.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
-ul{list-style:none}li{padding:7px 0 7px 28px;position:relative;color:var(--mu)}li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:900}
-.price{text-align:center;background:linear-gradient(160deg,#1b2d52,#14213d);border:2px solid var(--or);border-radius:20px;padding:34px 22px;max-width:520px;margin:auto}
-.price strong{display:block;font-size:3.4rem;color:#fff}
-.price ul{text-align:left;margin-top:14px}
-details{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700}details p{margin-top:10px}
-footer{font-size:.82rem;color:var(--mu);border-top:1px solid #ffffff14}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.cover{display:block;width:min(430px,92%);margin:36px auto 0;border-radius:22px;border:1px solid #ffffff26;box-shadow:0 40px 80px #000a,0 0 90px #f77f0033;transform:perspective(1100px) rotateX(var(--rx,6deg)) rotateY(var(--ry,-9deg));transition:transform .25s;animation:float 6s ease-in-out infinite}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.note{font-size:.8rem;text-align:center;margin-top:14px}
-.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px}
-figure{flex:0 0 min(620px,88%);scroll-snap-align:center;background:var(--card);border-radius:16px;padding:12px;border:1px solid #ffffff14;transition:transform .3s}
-figure:hover{transform:translateY(-6px)}
-figure img{width:100%;height:300px;object-fit:contain;object-position:top;background:#fff;border-radius:10px;display:block}
-figcaption{padding:10px 4px 0;color:var(--mu);font-size:.92rem}
-.glow{position:fixed;inset:-20% 0 auto;height:700px;background:radial-gradient(circle at 70% 30%,#f77f0022,transparent 55%);z-index:-1;pointer-events:none}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;text-align:center;margin:0;display:none;z-index:5}
-@media(max-width:640px){.sticky.on{display:block}figure img{height:240px;object-fit:cover;object-position:left top}}
-#oferta{max-width:1160px}
-#oferta>h2{text-align:center}
-.plans{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);align-items:stretch;background:linear-gradient(100deg,#03062b,#04386b 65%,#04506b);border-radius:22px;padding:34px 16px}
-.plan{background:#fff;color:#333;border-radius:10px;padding:30px 22px;display:flex;flex-direction:column;text-align:center;margin-top:20px}
-.plan.hi{margin-top:0;padding-top:40px}
-.plan h3{font-size:1.9rem;font-weight:900;margin-bottom:18px}
-.plan ul{text-align:left;flex:1}
-.plan li{color:#333;padding:5px 0 5px 32px;font-size:.95rem}
-.plan li:before{content:"✓";left:0;top:7px;width:20px;height:20px;border-radius:4px;background:#27ae60;color:#fff;font-size:.8rem;line-height:20px;text-align:center}
-.plan li.no:before{content:"✕";background:none;color:#e74c3c;font-size:1.1rem}
-.plan .par{color:#333;margin-top:18px;min-height:1.55em}
-.plan strong{display:block;font-size:2.9rem;line-height:1.2;white-space:nowrap}
-.plan small{display:block;color:#555;min-height:2.8em}
-.plan .btn{align-self:center;color:#fff;border-radius:8px;box-shadow:none;margin-top:14px;font-size:1rem}
-.g{background:#4caf50}.r{background:#e74c3c}.b{background:#008cba}
-@media(max-width:860px){.plans{grid-template-columns:1fr}.plan{margin-top:0;max-width:460px;width:100%;margin-inline:auto}}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aprenda a como análisa, calcular vigas de uma forma fácil e rápido, sem dores de cabeça e cálculos, Interface Simples, Relatórios Instantâneos, Cálculos à Flexão (Vigas Retangulares e T), Cálculos à Cisalhamento (Vigas Retangulares e T).">
+    <meta name="keywords" content="Análise de vigas, Interface Simples, Relatórios Instantâneos, Cálculos à Flexão (Vigas Retangulares e T), Cálculos à Cisalhamento (Vigas Retangulares e T), vigas, Princípios na análise de vigas, Forças internas e sua análise, Análise estrutural, Vigas na engenharia civil, Construções, Consultorias, Construtoras, Pedreiros, Engenharia, Civil, Engenharia Civil, Curso de engenharia">
+
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+
+    <!-- Meta tags do Open Graph para o Facebook -->
+    <meta property="og:title" content="Flex Vigas - Planilha para dimensionamento de Vigas à Flexão e Cisalhamento Intuitiva">
+    <meta property="og:description"
+          content="Aprenda a como análisa, calcular vigas de uma forma fácil e rápido, sem dores de cabeça e cálculos, Interface Simples, Relatórios Instantâneos, Cálculos à Flexão (Vigas Retangulares e T), Cálculos à Cisalhamento (Vigas Retangulares e T).">
+    <meta property="og:image"
+          content="https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png">
+    <meta property="og:url" content="https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png">
+    <meta property="og:type" content="website">
+
+    <!-- Meta tags do Twitter -->
+    <meta name="twitter:title" content="FlexVigas - Planilha para dimensionamento de Vigas à Flexão e Cisalhamento Intuitiva">
+    <meta name="twitter:image" content="https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png">
+    <meta name="twitter:card" content="https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png">
+    <meta property="twitter:description" content="Aprenda a como análisa, calcular vigas de uma forma fácil e rápido, sem dores de cabeça e cálculos, Interface Simples, Relatórios Instantâneos, Cálculos à Flexão (Vigas Retangulares e T), Cálculos à Cisalhamento (Vigas Retangulares e T).">
+
+    <style>
+:root {
+    --texto: #333;
+    --fundo-branco: #f9f9f9;
+    --azul: #106ebe;
+    --azul-escuro: #020024;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+input,
+textarea,
+label,
+form,
+button {
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--fundo-branco);
+    overflow-x: hidden;
+}
+
+/* Topo */
+
+.header {
+    width: 100%;
+    margin-top: .3rem;
+    padding: 1rem .8rem .5rem;
+    text-align: center;
+    background-color: var(--fundo-branco);
+    border-bottom: 1px solid var(--azul);
+}
+
+.header h3 {
+    font-size: 1.7rem;
+    color: transparent;
+    background: rgb(2, 0, 36);
+    background-image: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgba(16, 110, 190, 1) 76%, rgba(0, 212, 255, 1) 99%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Conteudos */
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 5vh auto;
+}
+
+.principal {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    text-align: center;
+}
+
+.fundo {
+    width: 100%;
+    background-image: url("https://engenhariavinicius.com.br/images/flex/fundo-topo.jpg");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.fundo .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: black;
+    opacity: 0.87;
+    width: 100%;
+    height: 100%;
+}
+
+.principal .conteudo {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+    z-index: 1;
+    color: white;
+}
+
+.conteudo .conteudo__item h1 {
+    font-size: 2.2rem;
+    line-height: 2.9rem;
+    padding: 0 .5rem;
+    text-transform: uppercase;
+    margin-bottom: 27px;
+}
+
+.subtitulo {
+    width: 80%;
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 8px auto;
+}
+
+.conteudo .conteudo__item .video {
+    margin-bottom: 27px;
+}
+
+.conteudo .conteudo__item .video iframe {
+    border-radius: 8px;
+    width: 100%;
+    height: 420px;
+}
+
+.conteudo .conteudo__item .subtitulo-2 {
+    font-size: 2.2rem;
+    line-height: 3.5rem;
+    text-align: left;
+    padding: 0 .8rem;
+}
+
+.btn {
+    color: white;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-saibamais {
+    background-color: var(--azul-escuro);
+    background-image: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgb(2, 61, 112) 76%, rgb(2, 89, 107) 99%);
+    padding: .9rem 2.5rem;
+    border-radius: 12px;
+    margin-top: 15px;
+    display: inline-block;
+    border: 1px solid rgb(4, 0, 61);
+    text-transform: uppercase;
+    font-size: 1.4rem;
+}
+
+.btn-saibamais:hover,
+.btn-saibamais:focus,
+.btn-saibamais:active {
+    transition: all 400ms;
+    background-image: linear-gradient(90deg, rgb(2, 89, 107) 8%, rgb(2, 61, 112) 36%, rgba(2, 0, 36, 1) 99%);
+    border: 1px solid rgb(4, 0, 61);
+    transform: scale(1.1);
+}
+
+.principal-2 {
+    padding: 0 15px;
+    margin-top: 4rem;
+    background-color: #f9f9f9;
+}
+
+.principal-2 h1 {
+    text-align: center;
+    color: #333;
+}
+
+.borda {
+    width: 220px;
+    height: 5px;
+    margin: 8px auto 40px;
+    border-radius: 12px;
+    background-image: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgb(2, 61, 112) 76%, rgb(2, 89, 107) 99%);
+}
+
+.item-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 95%;
+    margin: 0 auto 38px;
+}
+
+.item-card div h4 {
+    font-size: 1.5rem;
+    margin: 2rem 0 1.2rem;
+    color: #020024;
+    max-width: 480px;
+}
+
+.item-card div p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.item-card-image {
+    text-align: center;
+}
+
+.item-card-image img {
+    width: 100%;
+    height: 230px;
+    max-width: 350px;
+    border-radius: 6px;
+}
+
+.diferencial {
+    background-color: #ededed;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.diferencial-conteudo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    margin: 1rem auto;
+    gap: 1.8rem;
+}
+
+.diferencial-conteudo article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.4rem;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.diferencial-conteudo article p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 15px;
+    max-width: 480px;
+    text-align: left;
+}
+
+.diferencial-conteudo article img {
+    width: 90%;
+    height: 250px;
+    border-radius: 8px;
+    box-shadow: 1px 1px 8px -2px rgb(2, 0, 36);
+    margin: 0 auto;
+}
+
+.quatroPontos {
+    width: 100%;
+    padding: 28px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgb(2, 61, 112) 76%, rgb(2, 89, 107) 99%);
+}
+
+.quatroPontos div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1200px;
+    margin: 0px auto;
+    width: 100%;
+    gap: .8rem;
+}
+
+.quatroPontos div {
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+}
+
+.conteudo-func {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    justify-items: center;
+    align-items: start;
+}
+
+.conteudo-func div p {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: .7rem .2rem;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.conteudo-func div img {
+    height: 400px;
+}
+
+.form {
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+.faq-item {
+    border: 1px solid #ddd;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid #dbd8d8;
+    padding-bottom: 12px;
+    transition: max-height 0.2s ease-out;
+}
+
+.faq-question h2 {
+    font-size: 1rem;
+    color: #333;
+}
+
+.faq-answer {
+    display: none;
+    margin-top: 10px;
+    transition: height 0.2s ease-out;
+    overflow: hidden;
+}
+
+.faq-answer p {
+    font-size: .8rem;
+    color: #333;
+    padding: 12px 12px 12px 20px;
+    width: 95%
+}
+
+.faq-question::before {
+    content: "";
+    background-image: url("https://engenhariavinicius.com.br/images/flex/Icones/down.svg");
+    background-size: cover;
+    background-position: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.faq-question.open::before {
+    content: "";
+    background-image: url("https://engenhariavinicius.com.br/images/flex/Icones/top.svg");
+}
+
+.fundo2 {
+    background-color: #ededed;
+    padding: 12px;
+    margin-top: 0px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    justify-content: space-between;
+    align-items: center;
+    gap: .7rem;
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.card.planilha{
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.card-item {
+    height: 200px;
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 4px 4px 12px -1px rgba(0, 0, 0, 0.479);
+    padding: 1rem .8rem;
+}
+
+.card-item.item2 {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+}
+
+.card-item.item3 {
+    height: 400px;
+    object-fit: cover;
+}
+
+.card-item p {
+    color: #333;
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding-top: 12px;
+    padding-bottom: 8px;
+}
+
+.card-item.item2 p {
+    padding-top: 2px;
+    font-size: .9rem;
+    text-transform: uppercase;
+}
+
+.card-item.item3 p {
+    padding-top: 8px;
+    font-size: .96rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    background-image: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgb(2, 61, 112) 76%, rgb(2, 89, 107) 99%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: .5rem;
+}
+
+.card-item.item3 small {
+    display: inline-block;
+    padding-top: 2px;
+    text-align: left;
+    font-size: .88rem;
+}
+
+.card-item img {
+    width: 55px;
+    height: 55px;
+}
+
+.card-item.item2 img {
+    width: 72px;
+    height: 72px;
+}
+
+.card-item.item3 img {
+    width: 100%;
+    height: 172px;
+}
+
+.card-item svg {
+    fill: #030133;
+}
+
+.fundo2 div {
+    text-align: center;
+}
+
+.fundo2 div .centralizar {
+    margin-top: 2.1rem;
+}
+
+#garantir {
+    text-align: center;
+}
+
+#garantir div .subtitulo2 {
+    display: inline-block;
+    width: 80%;
+    font-size: 1rem;
+    color: #fff;
+    margin-top: 12px;
+}
+
+#garantir .container h1 {
+    color: #fff !important;
+    font-size: 2.4rem;
+}
+
+.fundoDegrade {
+    width: 100%;
+    color: white;
+    background-image: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgb(2, 61, 112) 76%, rgb(2, 89, 107) 99%);
+    padding: 12px 0px;
+}
+
+.card-plan {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(375px, 1fr));
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    color: #333;
+    width: 100%;
+    margin: 20px auto;
+    gap: 1.2rem;
+}
+
+.card-plan__item {
+    background-color: #fff;
+    padding: 2px 16px;
+    box-shadow: 0 4px 8px 0 rgba(106, 99, 99, 0.2);
+    transition: 0.3s;
+    width: 100%;
+    max-width: 375.5px;
+    height: auto;
+    min-height: 350px;
+    border-radius: 8px;
+    padding: 12px 8px;
+    margin: 0 auto;
+}
+
+.card-container {
+    padding: 1.2rem 1.1rem;
+}
+
+.card-container h4 {
+    font-size: 2.4rem;
+    margin-bottom: 22px;
+}
+
+.card-plan__item-preco {
+    margin-top: 25px;
+}
+
+.card-plan__item-preco {
+    font-size: 3.6rem;
+    font-weight: bold;
+}
+
+.card-plan__item-preco small {
+    display: block;
+    color: #333;
+    font-size: 1rem;
+    font-weight: normal;
+    margin-bottom: 4px;
+}
+
+.card-plan__item-desc {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.button {
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.button1:hover {
+    transition: all 200ms;
+    background-color: #387b3a;
+    box-shadow: 3px 3px 8px -1px rgba(0, 0, 0, 0.655);
+}
+
+.button2:hover {
+    transition: all 200ms;
+    background-color: #03688a;
+    box-shadow: 3px 3px 8px -1px rgba(0, 0, 0, 0.655);
+}
+
+.button3:hover {
+    transition: all 200ms;
+    background-color: #bb2e;
+    box-shadow: 3px 3px 8px -1px rgba(0, 0, 0, 0.655);
+}
+
+.button1 {
+    background-color: #4CAF50;
+}
+
+.button2 {
+    background-color: #008CBA;
+}
+
+.button3 {
+    background-color: #e74c3c;
+}
+
+/* Rodape */
+
+footer {
+    width: 100%;
+    background-image: linear-gradient(90deg, rgba(2, 0, 36, 1) 8%, rgb(2, 61, 112) 76%, rgb(2, 89, 107) 99%);
+    color: var(--fundo-branco);
+    padding: .8rem 12px;
+    margin-top: 32px;
+}
+
+footer .container {
+    margin: 1rem auto;
+}
+
+footer .container section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+    padding: 4px 12px;
+}
+
+.copy {
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.copy-sumary {
+    display: block;
+    font-size: .8rem;
+    text-align: center;
+}
+
+/* Media query */
+
+@media screen and (max-width: 890px) {
+    .conteudo-func {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media screen and (max-width: 880px) {
+    .conteudo .conteudo__item .video iframe {
+        border-radius: 8px;
+        width: 95%;
+        height: 420px;
+    }
+
+    .quatroPontos div {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media screen and (max-width: 769px) {
+    .conteudo .conteudo__item h1 {
+        font-size: 2rem;
+        line-height: 2.5rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .principal .conteudo {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .conteudo .conteudo__item .subtitulo-2 {
+        margin-top: 25px;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 540px) {
+    .item-container {
+        grid-template-columns: none;
+    }
+}
+
+@media screen and (max-width: 426px) {
+    .conteudo .conteudo__item h1 {
+        font-size: 1.8rem;
+        line-height: 2rem;
+    }
+}
+
+@media screen and (max-width: 355px) {
+    .conteudo-func {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+
+    .conteudo-func div img {
+        height: 247px;
+    }
+}
+
+@media screen and (max-width: 370px) {
+    .card-plan {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+
+    .card-plan__item {
+        width: 90%;
+    }
+}
+
+@media screen and (min-width: 300px) and (max-width: 599px) {
+    .principal .conteudo {
+        grid-template-columns: 1fr;
+        height: 100vh;
+    }
+
+    .conteudo .conteudo__item .subtitulo-2 {
+        margin-top: 25px;
+    }
+
+    .fundo2 div .centralizar {
+        width: 280px;
+    }
+
+    .diferencial-conteudo article {
+        grid-template-columns: 1fr;
+    }
+
+    .conteudo-func div img {
+        height: 232px;
+    }
+}
 </style>
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','4022911381337177');
-fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'VigaCerta 2.0',value:47,currency:'BRL'});
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4022911381337177&ev=PageView&noscript=1"></noscript>
+    <link rel="shortcut icon" href="https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png" type="image/x-icon">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quero Construir — Aprenda a construir com segurança e evite erros e prejuízos na sua obra!">
+    <meta name="twitter:description" content="Curso 100% online que ensina o passo a passo da construção civil de forma simples e prática. Ideal para quem vai construir e quer evitar prejuízos, desperdícios e dor de cabeça.">
+    <meta name="twitter:image" content="https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png">
+
+    <title>Flex Vigas - Planilha para dimensionamento de Vigas à Flexão e Cisalhamento Intuitiva</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+        {
+            "context": "https://schema.org",
+            "type": "Website",
+            "name": "Flex Vigas",
+            "description": "Aprenda a como análisa, calcular vigas de uma forma fácil e rápido, sem dores de cabeça e cálculos, Interface Simples, Relatórios Instantâneos, Cálculos à Flexão (Vigas Retangulares e T), Cálculos à Cisalhamento (Vigas Retangulares e T).",
+            "provider": {
+                "type": "spreadsheet",
+                "name": "Flex Vigas",
+                "url": "https://engenhariavinicius.com.br/flexvigas"
+            },
+            "image": "https://engenhariavinicius.com.br/images/flex/Exemplos/FLEXVIGAS.png",
+        }
+    </script>
+
+        <script>
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-58JH874X');
+        </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '965398419838867');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {
+        content_name: 'Flex Vigas',
+        content_type: 'product'
+    });
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=965398419838867&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
 </head>
 <body>
-<header>
-  <h1>Sua viga <b>dimensionada</b> e com memória de cálculo para imprimir</h1>
-  <p>VigaCerta 2.0 é uma planilha Excel para vigas retangulares e T de concreto armado, com até 10 trechos de momento positivo e negativo, com base na ABNT NBR 6118. Você informa seção, materiais e esforços; ela mostra armadura, estribos e avisa quando é preciso rever.</p>
-  <a class="btn" href="#oferta">Quero a VigaCerta</a>
-  <img class="cover" id="cover" src="capa_principal.jpg" width="800" height="800" alt="Capa ilustrativa da VigaCerta 2.0">
-  <p class="note">Capa ilustrativa. O produto é 100% digital: não há material impresso.</p>
-</header>
+    
+<main>
+    <section class="principal fundo" id="topo">
+        <div class="overlay"></div>
+        <div class="conteudo container">
+            <aside class="conteudo__item">
+                <h1>
+                    SEM CÁLCULOS A MÃO OU DORES DE CABEÇA:
+                    <br />
+                    Calcule de maneira muito mais Intuitiva
+                </h1>
+                <div class="video">
+                    <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/HeU9MAQHGJ4?si=lFS88z16yCVBuovf"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                </div>
+                <a href="#garantir" class="btn btn-saibamais">Quero saber mais</a>
+            </aside>
+        </div>
+    </section>
+</main>
 
-<section class="rv">
-  <h2>Uma prévia do que você vai receber</h2>
-  <div class="car" tabindex="0" aria-label="Prévias da planilha, deslize para o lado">
-    <figure><img loading="lazy" src="previa_relatorio.jpg" alt="Relatório da planilha com exemplo; parte das linhas ocultada"><figcaption>🔒 Relatório com um exemplo real da planilha (parte ocultada)</figcaption></figure>
-    <figure><img loading="lazy" src="previa_dados.jpg" alt="Aba de dados de entrada; parte ocultada"><figcaption>🔒 Entrada de dados: você preenche as células amarelas</figcaption></figure>
-    <figure><img loading="lazy" src="previa_desenho.jpg" alt="Esquema da seção T armada"><figcaption>Esquema da seção armada do trecho escolhido</figcaption></figure>
-  </div>
-  <a class="btn" href="#oferta">Desbloquear o conteúdo completo</a>
-</section>
-
-<section class="rv">
-  <h2>O que a planilha faz por você</h2>
-  <div class="grid">
-    <div class="card"><h3>Retangular e T</h3><p>Até 10 trechos por viga, com momentos positivos e negativos e bitola escolhida em cada trecho.</p></div>
-    <div class="card"><h3>Flexão e cisalhamento</h3><p>Limite x/d, armadura calculada e mínima, alojamento em 1 ou 2 camadas, biela e estribos (Modelo I).</p></div>
-    <div class="card"><h3>Relatório e desenho</h3><p>Relatório para PDF com espaço para a imagem do seu modelo e assinatura, e esquema da seção armada.</p></div>
-    <div class="card"><h3>Fórmulas visíveis</h3><p>Cada etapa aparece na aba de cálculo, para conferir e aprender. Proteção das abas sem senha.</p></div>
-  </div>
-</section>
-
-<section class="rv">
-  <h2>O que você recebe</h2>
-  <ul>
-    <li>Planilha VigaCerta 2.0 (.xlsx) e tutorial completo em PDF</li>
-    <li>Ebook de concreto armado com exemplos resolvidos e exercícios com gabarito (PDF, 21 páginas), no Plano Plus</li>
-    <li>Bônus: planilhas de laje em uma direção, escada de um lance e sapata isolada com carga centrada</li>
-    <li>Combo com 90 planilhas para engenheiros, nos planos Premium e Plus: calculadoras de estruturas, fundações, materiais, instalações, geometria e gestão de obra, com índice em PDF</li>
-    <li>Acesso pela área de membros após a confirmação do pagamento</li>
-  </ul>
-</section>
-
-<section class="rv">
-  <h2>Antes de comprar, saiba os limites</h2>
-  <p>Atende vigas retangulares e T com armadura simples, concreto C20 a C50. Não calcula armadura dupla, torção, flechas, fissuração, ancoragem nem faz a análise estrutural: os esforços Mk e Vk vêm do seu modelo. A imagem do modelo é inserida manualmente e não há macros. Os bônus e as planilhas do combo têm limites próprios, descritos em cada arquivo; são ferramentas de estimativa e conferência. É uma ferramenta de apoio e não substitui o projeto assinado por profissional habilitado. Feita para Microsoft Excel.</p>
-</section>
-
-<section id="oferta" class="rv">
-  <h2>Escolha seu plano</h2>
-  <div class="plans">
-    <div class="plan">
-      <h3>Plano Básico</h3>
-      <ul>
-        <li>Acesso a todo o conteúdo da planilha VigaCerta 2.0</li>
-        <li>Tutorial completo</li>
-        <li>Planilha bônus para cálculo de laje (em uma direção)</li>
-        <li>Planilha bônus para cálculo de fundações (sapata isolada)</li>
-        <li>Planilha bônus para cálculo de escadas (um lance)</li>
-        <li class="no"><span class="sr">Não inclui: </span>Combo com 90 planilhas para engenheiros</li>
-        <li class="no"><span class="sr">Não inclui: </span>Ebook completo sobre concreto armado (21 páginas)</li>
-      </ul>
-      <p class="par"></p>
-      <strong>R$ 29,90</strong>
-      <small>pagamento único</small>
-      <a class="btn g buy" href="https://pay.cakto.com.br/x4eimt3">Comprar agora</a>
+<section class="quatroPontos">
+    <div>
+        <p>&bull; Interface Simples</p>
+        <p>&bull; Relatórios Instantâneos</p>
+        <p>&bull; Cálculos à Flexão (Vigas Retangulares e T)</p>
+        <p>&bull; Cálculos à Cisalhamento (Vigas Retangulares e T)</p>
     </div>
-    <div class="plan hi">
-      <h3>Plano Premium</h3>
-      <ul>
-        <li>Acesso a todo o conteúdo da planilha VigaCerta 2.0</li>
-        <li>Tutorial completo</li>
-        <li>Planilha bônus para cálculo de laje (em uma direção)</li>
-        <li>Planilha bônus para cálculo de fundações (sapata isolada)</li>
-        <li>Planilha bônus para cálculo de escadas (um lance)</li>
-        <li><span class="sr"></span>Combo com 90 planilhas para engenheiros</li>
-        <li class="no"><span class="sr">Não inclui: </span>Ebook completo sobre concreto armado (21 páginas)</li>
-      </ul>
-      <p class="par">Por 4x de</p>
-      <strong>R$ 12,66</strong>
-      <small>ou R$ 43,90 à vista<br>valores no cartão incluem juros</small>
-      <a class="btn r buy" href="https://pay.cakto.com.br/42u3sd7">Comprar agora</a>
-    </div>
-    <div class="plan hi">
-      <h3>Plano Plus</h3>
-      <ul>
-        <li>Acesso a todo o conteúdo da planilha VigaCerta 2.0</li>
-        <li>Tutorial completo</li>
-        <li>Planilha bônus para cálculo de laje (em uma direção)</li>
-        <li>Planilha bônus para cálculo de fundações (sapata isolada)</li>
-        <li>Planilha bônus para cálculo de escadas (um lance)</li>
-        <li><span class="sr"></span>Combo com 90 planilhas para engenheiros</li>
-        <li><span class="sr"></span>Ebook completo sobre concreto armado (21 páginas)</li>
-      </ul>
-      <p class="par">Por 4x de</p>
-      <strong>R$ 13,53</strong>
-      <small>ou R$ 47,00 à vista<br>valores no cartão incluem juros</small>
-      <a class="btn b buy" href="https://pay.cakto.com.br/sbnivmk">Comprar agora</a>
-    </div>
-  </div>
-  <p class="note">Pagamento único, garantia de 7 dias, processado pela Cakto. O checkout acrescenta taxa de serviço e juros no parcelamento; confira o total antes de pagar.</p>
 </section>
 
-<section class="rv">
-  <h2>Perguntas frequentes</h2>
-  <details><summary>Serve para estudante?</summary><p>Sim, para estudar e conferir exercícios. Para obra, o cálculo precisa de responsável técnico.</p></details>
-  <details><summary>Funciona no celular?</summary><p>O uso foi pensado para Excel no computador. Não garantimos o funcionamento em outros aplicativos.</p></details>
-  <details><summary>Como funciona a garantia?</summary><p>Você pode pedir o reembolso em até 7 dias após a compra.</p></details>
+<section class="principal-2">
+    <div class="container">
+        <h1>FLEXVIGAS! ENGENHARIA DESCOMPLICADA</h1>
+        <div class="borda"></div>
+        <div class="conteudo-func">
+            <div>
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/Capa3.png" />
+            </div>
+            <div>
+                <p>
+                    Imagine ter a capacidade de <b>realizar cálculos complexos de flexão e cisalhamento com apenas alguns cliques</b>.
+                    Com a FlexVigas, isso é possível! Nossa planilha inteligente simplifica todo o processo,
+                    permitindo que você gere resultados precisos de maneira rápida e prática.
+                </p>
+                <p>
+                    Mas não é só isso! A FlexVigas vai além, oferecendo <b>um relatório compilado ao final do processo</b>
+                    que é tão intuitivo quanto eficaz. Com informações detalhadas,
+                    você terá tudo o que precisa para tomar decisões informadas e alcançar resultados excepcionais.
+                </p>
+                <p>
+                    Não deixe que os desafios da engenharia atrapalhem seu progresso. Experimente a FlexVigas
+                    hoje mesmo e descubra como é fácil alcançar a excelência em cada projeto. Sua jornada rumo à eficiência começa aqui.
+                </p>
+            </div>
+        </div>
+    </div>
 </section>
 
-<footer>
-  <p>LVP Company</p>
-  <p>ABNT NBR 6118 é citada como referência normativa; este produto não tem vínculo com a ABNT.</p>
-  <details style="margin-top:12px"><summary>Privacidade</summary><p>Esta página não tem formulários. Ela usa o Pixel da Meta, que usa cookies e envia à Meta dados da visita (páginas vistas, dados do navegador e endereço IP) para medir e direcionar anúncios. Você pode bloquear cookies no navegador e ajustar suas preferências de anúncios na sua conta da Meta. A página é hospedada no GitHub Pages, que também pode registrar dados técnicos de acesso.</p></details>
-</footer>
-<div class="glow" id="glow"></div>
-<a class="btn sticky" id="sticky" href="#oferta">Ver planos · a partir de R$ 29,90</a>
-<script>
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('cover');
-if(!still){addEventListener('pointermove',e=>{c.style.setProperty('--ry',(e.clientX/innerWidth-.5)*22+'deg');c.style.setProperty('--rx',(.5-e.clientY/innerHeight)*14+'deg')});
-addEventListener('scroll',()=>document.getElementById('glow').style.translate='0 '+scrollY*.25+'px',{passive:true})}
-if(location.search)document.querySelectorAll('.buy[href^="https"]').forEach(a=>a.href+=location.search);
-const of=document.getElementById('oferta');
-addEventListener('scroll',()=>{const r=of.getBoundingClientRect();document.getElementById('sticky').classList.toggle('on',scrollY>600&&(r.top>innerHeight||r.bottom<0))},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-</script>
+<section class="principal-2 diferencial">
+    <div class="container">
+        <h1>QUAL O DIFERENCIAL ?</h1>
+        <div class="borda"></div>
+        <div class="diferencial-conteudo">
+            <article>
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/RelatorioDeCalculo.jpg" alt="Relatório de Cálculo com Apenas um Clique" />
+                <p>
+                    <b>Relatório de Cálculo com Apenas um Clique:</b> Com a FlexVigas, a geração de relatórios é rápida e intuitiva, proporcionando uma experiência eficiente e produtiva para engenheiros, estudantes e projetistas.
+                </p>
+            </article>
+            <article>
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/RelatorioInterativo.jpg" alt="Relatório Interativo e Detalhado" />
+                <p>
+                    <b>Relatório Interativo e Detalhado:</b> Oferece um relatório compilado ao final do processo, que não apenas apresenta os resultados de forma clara e concisa, mas também permite uma interação direta com os dados, facilitando a análise e a tomada de decisões estratégicas.
+                </p>
+            </article>
+        </div>
+        <a href="#garantir" class="btn btn-saibamais">Quero saber mais</a>
+    </div>
+</section>
+
+<section class="principal-2">
+    <div class="container">
+        <h1>CONHEÇA TODAS AS FUNCIONALIDADES DA PLANILHA</h1>
+        <div class="borda"></div>
+        <article class="card planilha">
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD1.png" />
+                <p>Interface Simplificada ao Máximo</p>
+                <small>
+                    Acesse cálculos e ferramentas de forma rápida e descomplicada e desfrute de uma interface minimalista e intuitiva, simplificando suas tarefas com acesso direto às funcionalidades.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD2.png" />
+                <p>Interface Intuitiva</p>
+                <small>
+                    Navegue facilmente pela interface amigável e explore funcionalidades de forma intuitiva, simplificando a sua experiência de uso ao máximo.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD3.png" />
+                <p>Ilustrações Didáticas</p>
+                <small>
+                    Ilustrações claras para simplificar o entendimento. Visualize conceitos complexos de forma fácil e aprenda de maneira visual e intuitiva.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD4.png" />
+                <p>Avisos de Conformidade</p>
+                <small>
+                    Receba alertas instantâneos sobre possíveis desconformidades com normas e mantenha-se informado sobre irregularidades de forma proativa, evitando erros com avisos automáticos.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD5.png" />
+                <p>Cálculo de Cisalhamento Simplificado</p>
+                <small>
+                    Calcule o cisalhamento de forma intuitiva e eficiente através de análises simples e obtenha resultados precisos com apenas alguns cliques.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD6.png" />
+                <p>Cálculo Rápido para Vigas T</p>
+                <small>
+                    Realize cálculos precisos para vigas T, otimizando seu tempo e projetos com cálculos instantâneos.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD7.png" />
+                <p>Cálculos Simplificados em Poucos Passos</p>
+                <small>
+                    Insira algumas informações e obtenha cálculos precisos, reduzindo o tempo gasto em análises complexas com nossas ferramentas eficientes.
+                </small>
+            </div>
+            <div class="card-item item3">
+                <img src="https://engenhariavinicius.com.br/images/flex/Exemplos/CARD8.png" />
+                <p>Cálculos Detalhados, Passo a Passo</p>
+                <small>
+                    Realize cálculos minuciosos com orientação passo a passo, entendendo cada etapa do processo com detalhes elucidativos, obtendo resultados precisos e aprendendo ao longo do caminho.
+                </small>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="principal-2 fundo2">
+    <div class="container">
+        <h1>A PLANILHA É PARA VOCÊ QUE</h1>
+        <div class="borda"></div>
+        <div class="card">
+            <div class="card-item item2">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/graduate2.svg" />
+                <p>É estudante e busca entender conceitos complexos com ilustrações didáticas.</p>
+            </div>
+            <div class="card-item item2">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/knowledge.svg" />
+                <p>Quer desenvolver seus conhecimentos de maneira prática.</p>
+            </div>
+            <div class="card-item item2">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/calculator.svg" />
+                <p>Precisa simplificar cálculos tediosos e economizar tempo precioso.</p>
+            </div>
+            <div class="card-item item2">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/report.svg" />
+                <p>Deseja obter um relatório de maneira descomplicada.</p>
+            </div>
+            <div class="card-item item2">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/preview.svg" />
+                <p>Busca uma solução intuitiva para o cálculo de diferentes processos</p>
+            </div>
+            <div class="card-item item2">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/trend.svg" />
+                <p>Valoriza uma solução versátil que possa ser utilizada em diversos contextos e projetos.</p>
+            </div>
+        </div>
+        <a href="#garantir" class="btn btn-saibamais centralizar">Garantir agora</a>
+    </div>
+</section>
+
+    <section id="garantir" class="principal-2 fundoDegrade" style="margin-top: 0px;">
+        <div class="container">
+            <h1>NÃO PERCA MAIS TEMPO!</h1>
+            <small class="subtitulo2">
+                A oportunidade que você esperava chegou. É a sua chance de escolher os melhores planos, feitos
+                especialmente
+                para você. Aproveite agora, pois essa oportunidade é limitada!
+            </small>
+            <div class="card-plan">
+                <div class="card-plan__item">
+                    <div class="card-container">
+                        <h4><b>Plano Básico</b></h4>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Acesso a todo o conteúdo da planilha
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Tutorial completo
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de laje
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de fundações
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de escadas
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/x.svg" width="20" height="20" /> Combo com 90 planilhas para Engenheiros
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/x.svg" width="20" height="20" /> Ebook completo sobre concreto armado
+                        </p>
+                        <p class="card-plan__item-preco">
+                            R$ 29,90
+                        </p><br />
+                        <a href="https://pay.cakto.com.br/egvm7gi"
+                           target="_blank"
+                           class="button button1"
+                           onclick="if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Flex Vigas - Plano Básico', content_ids: ['flex-vigas-basico'], content_type: 'product', value: 29.90, currency: 'BRL', num_items: 1});">
+                            Comprar agora
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-plan__item">
+                    <div class="card-container">
+                        <h4><b>Plano Premium</b></h4>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Acesso a todo o conteúdo da planilha
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Tutorial completo
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de laje
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de fundações
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de escadas
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Combo com 90 planilhas para Engenheiros
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/x.svg" width="20" height="20" /> Ebook completo sobre concreto armado
+                        </p>
+                        <p class="card-plan__item-preco">
+                            <small>Por apenas 4x de</small>
+                            R$ 11,78
+                        </p>
+                        <small>ou R$ 43,90 à vista</small><br /><br />
+                        <a href="https://pay.cakto.com.br/quofirn"
+                           target="_blank"
+                           class="button button3"
+                           onclick="if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Flex Vigas - Plano Premium', content_ids: ['flex-vigas-premium'], content_type: 'product', value: 43.90, currency: 'BRL', num_items: 1});">
+                            Comprar agora
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-plan__item">
+                    <div class="card-container">
+                        <h4><b>Plano Plus</b></h4>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Acesso a todo o conteúdo da planilha
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Tutorial completo
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de laje
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de fundações
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Planilha bônus para cálculo de escadas
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Combo com 90 planilhas para Engenheiros
+                        </p>
+                        <p class="card-plan__item-desc">
+                            <img src="https://engenhariavinicius.com.br/images/flex/Icones/checked.svg" width="20" height="20" /> Ebook completo sobre concreto armado
+                        </p>
+                        <p class="card-plan__item-preco">
+                            <small>Por apenas 4x de</small>
+                            R$ 12,61
+                        </p>
+                        <small>ou R$ 47,00 à vista</small><br /><br />
+                        <a href="https://pay.cakto.com.br/sbnivmk_1403344"
+                           target="_blank"
+                           class="button button2"
+                           onclick="if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Flex Vigas - Plano Plus', content_ids: ['flex-vigas-plus'], content_type: 'product', value: 47.00, currency: 'BRL', num_items: 1});">
+                            Comprar agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="principal-2 fundo2">
+    <div class="container">
+        <h1>SEU RISCO AO ADQUIRIR É ZERO</h1>
+        <div class="borda"></div>
+        <div class="card">
+            <div class="card-item">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/certificado2.svg" />
+                <p>Teste por 7 dias</p>
+                <small>
+                    Em caso de insatisfação, Garantimos seu dinheiro de volta em até 7 dias após a compra.
+                </small>
+            </div>
+            <div class="card-item">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/email.svg" />
+                <p>Receba por e-mail</p>
+                <small>
+                    Ao realizar a compra você receberá o seu produto por email com todas as instruções
+                </small>
+            </div>
+            <div class="card-item">
+                <img src="https://engenhariavinicius.com.br/images/flex/Icones/seguranca.svg" />
+                <p>Site protegido</p>
+                <small>
+                    A plataforma Vega é a maior comunidade de conteúdos digitais em atividade no Brasil.
+                </small>
+            </div>
+        </div>
+
+        <a href="#garantir" class="btn btn-saibamais centralizar">garantir agora</a>
+    </div>
+</section>
+
+<section class="principal-2">
+    <div class="container">
+        <h1>AINDA COM DÚVIDAS?</h1>
+        <div class="borda"></div>
+        <div class="form">
+            <div class="faq-item">
+                <div class="faq-question open">
+                    <h2>QUAIS OS CÁLCULOS QUE A PLANILHA REALIZA?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        A planilha FlexVigas realiza cálculos essenciais para vigas retangulares e vigas T,
+                        abrangendo tanto flexão quanto cisalhamento. Garante precisão em cada etapa do processo,
+                        seja para determinar a capacidade de uma viga, ou até mesmo resolver exercícios simples de dimensionamento.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h2>COMO SÃO ENTREGUES OS RESULTADOS DA PLANILHA?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        <b>DE MANEIRA CLARA E ACESSÍVEL!</b> Após a conclusão dos cálculos, os resultados são apresentados de forma organizada
+                        e detalhada em um relatório compilado em PDF.
+                        Este relatório oferece uma visão abrangente das análises de flexão e cisalhamento realizadas, com informações detalhadas.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h2>ESTOU NO INÍCIO DA FACULDADE, CONSIGO UTILIZAR A PLANILHA?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        <b>CLARO!</b> Mesmo no início da jornada acadêmica, você pode aproveitar todos os benefícios. Com uma interface intuitiva e amigável,
+                        projetada para atender a uma variedade de níveis de experiência, a FlexVigas é perfeita para estudantes iniciantes que desejam aprimorar
+                        suas habilidades em engenharia estrutural. Com orientações claras e instruções passo a passo, a planilha simplifica o processo de cálculo,
+                        permitindo que você obtenha resultados precisos e confiáveis desde o início. Além disso, nossa equipe de suporte está sempre disponível
+                        para ajudar e esclarecer dúvidas, garantindo uma experiência de aprendizado tranquila e enriquecedora.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h2>SOU UM ENGENHEIRO FORMADO OU ARQUITETO, TENHO VANTAGENS NA COMPRA DA PLANILHA?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        <b>MUITAS!</b> Como engenheiro formado ou arquiteto, você reconhece a importância de ferramentas que simplificam e aprimoram o processo de
+                        projeto e cálculo estrutural. Ao adquirir a FlexVigas, você se beneficia de uma solução poderosa e eficiente que eleva o nível de seus
+                        projetos. Com a capacidade de realizar cálculos de maneira rápida e precisa, a planilha permite que você economize tempo valioso em cada
+                        projeto, liberando recursos para se concentrar em aspectos mais criativos e estratégicos. Além disso, o relatório compilado ao final do
+                        processo oferece uma visão abrangente e detalhada dos resultados, facilitando a comunicação com clientes e colegas de trabalho.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h2>POSSUIREI ACESSO VITALÍCIO?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        <b>SIM!</b> Você poderá desfrutar de todas as melhorias, novos recursos e atualizações de normas e padrões da engenharia sem custos
+                        adicionais. Nosso compromisso com sua satisfação e sucesso é duradouro, e estamos aqui para apoiá-lo em cada etapa de sua jornada
+                        profissional.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h2>CASO TENHA DÚVIDAS, COMO FAÇO PARA SOLUCIONÁ-LAS?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Estamos disponíveis para responder suas perguntas, oferecer orientações e resolver quaisquer problemas que possam surgir durante o uso da
+                        planilha e para garantir que você tenha uma experiência tranquila e produtiva. Entre em contato através da plataforma de compra
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <section class="container">
+            <div class="copy">
+                &copy; Todos os direitos reservados
+            </div>
+            <small class="copy-sumary">
+                Este site não está vinculado ao Facebook ou ao Facebook Inc. de forma alguma.
+                O FACEBOOK é uma marca registrada da FACEBOOK Inc. <br />A privacidade é nossa prioridade: seus dados
+                pessoais
+                NÃO são compartilhados com terceiros.
+            </small>
+        </section>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const questions = document.querySelectorAll('.faq-question');
+
+            questions.forEach(function (question) {
+                const answer = question.nextElementSibling;
+
+                if (question.classList.contains('open')) {
+                    answer.style.display = 'block';
+                } else {
+                    answer.style.display = 'none';
+                }
+
+                question.addEventListener('click', function () {
+                    const isOpen = question.classList.contains('open');
+
+                    questions.forEach(function (otherQuestion) {
+                        otherQuestion.classList.remove('open');
+                        const otherAnswer = otherQuestion.nextElementSibling;
+                        if (otherAnswer) otherAnswer.style.display = 'none';
+                    });
+
+                    if (!isOpen) {
+                        question.classList.add('open');
+                        answer.style.display = 'block';
+                    }
+                });
+            });
+
+            const year = document.getElementById('ltlAno');
+            if (year) year.textContent = new Date().getFullYear();
+        });
+    </script>
+
 </body>
 </html>
